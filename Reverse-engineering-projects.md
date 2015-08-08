@@ -8,6 +8,6 @@ Here is list of projects I worked on.
 
 ### SwiftKey Keyboard for Android
 
-__Problem:__ If you switch to alternative keyboard layout (e.g. `Ukrainian (Compact)` instead of regular `Ukrainian`), it might be reset to default after you reboot device.
+__Problem:__ If you switch to alternative keyboard layout (e.g. `Ukrainian (Compact)` instead of regular `Ukrainian`), it might be reset to default after you reboot device. Also you can observe _cannot load language_ message in the `SwiftKey->Languages` preference dialog after reboot.
 
 __Full article:__ [SwiftKey Keyboard](https://github.com/Zvirja/ReverseEngineering/wiki/SwiftKey-Keyboard-for-Android).
