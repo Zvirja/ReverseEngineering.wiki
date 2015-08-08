@@ -24,5 +24,7 @@ You need to apply these steps for one time only, they will survive the update in
 ```
 <boolean name="store_static_model_on_internal_storage" value="true" />
 ```
-Ensure that you insert it __before__ the closing ` \</map\> ' tag.
+Ensure that you insert it __before__ the closing `</map>` tag.
+
+If you copy file to other place, modify it there and later copy it back, ensure that you fixed file permissions after (e.g. using the file Properties dialog from [ES File Explorer File Manager](https://play.google.com/store/apps/details?id=com.estrongs.android.pop) app).
 
