@@ -6,7 +6,7 @@ Here I'm tracking short information about all the reverse engineering projects I
 
 Here is list of projects I worked on. 
 
-### SwiftKey keyboard for android
+### SwiftKey Keyboard for Android
 
 __Problem:__ If you switch to alternative keyboard layout (e.g. `Ukrainian (Compact)` instead of regular `Ukrainian`), it might be reset to default after you reboot device.
 
