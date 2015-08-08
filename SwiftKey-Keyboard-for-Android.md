@@ -10,3 +10,19 @@ I tried to Google over the Internet and found that other guys observe the simila
 
 I tried to apply different suggestions including backup disabling, reset and files removals however none of them helped. One day I decided to figure out how I could prevent that.
 
+### How to fix
+
+In order to apply these steps you need to have rooted device. Also steps are spitted into 2 parts ― one time actions and actions you need to apply after each update installation.
+
+__Note!__ Tested on SwiftKey Keyboard 5.3.4.67
+
+
+##### One time steps 
+You need to apply these steps for one time only, they will survive the update installations.
+
+1. Modify the `/data/data/com.touchtype.swiftkey/shared_prefs/com.touchtype.swiftkey_preferences.xml` file and add the following line to the end of file:
+```
+<boolean name="store_static_model_on_internal_storage" value="true" />
+```
+Ensure that you insert it __before__ the closing ` \</map\> ' tag.
+
