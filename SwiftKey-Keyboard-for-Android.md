@@ -14,7 +14,10 @@ I tried to apply different suggestions including backup disabling, reset and fil
 
 In order to apply these steps you need to have __rooted device__. Also steps are spitted into 2 parts ― one time actions and actions you need to apply after each update installation.
 
-__Note!__ Tested on SwiftKey Keyboard 5.3.4.67
+#### Tested on: 
+__Model:__ Samsung Galaxy S2  
+__Firmware:__ CyanogenMod 10.1.3 (Android 4.2.2)  
+__SwiftKey Keyboard version:__ 5.3.4.67
 
 
 #### One time steps 
