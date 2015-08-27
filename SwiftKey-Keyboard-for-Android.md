@@ -72,7 +72,7 @@ __Manual patch steps:__
 
 ### Permissions Fix
 
-In order to modify files you might need to copy them to other directory (e.g. SD Card), modify them there and later copy them back to original location. In such case you need to fix permissions after you put file back. 
+In order to modify file you might need to copy it to other directory (e.g. SD Card), modify it there and later copy it back to its original location. In such case you need to fix permissions after you put file back. 
  
 __Steps to follow__:  
 
