@@ -12,19 +12,72 @@ I tried to apply different suggestions including backup disabling, reset and fil
 
 ### How to fix
 
-In order to apply these steps you need to have rooted device. Also steps are spitted into 2 parts ― one time actions and actions you need to apply after each update installation.
+In order to apply these steps you need to have __rooted device__. Also steps are spitted into 2 parts ― one time actions and actions you need to apply after each update installation.
 
 __Note!__ Tested on SwiftKey Keyboard 5.3.4.67
 
 
-##### One time steps 
+#### One time steps 
 You need to apply these steps for one time only, they will survive the update installations.
 
-1. Modify the `/data/data/com.touchtype.swiftkey/shared_prefs/com.touchtype.swiftkey_preferences.xml` file and add the following line to the end of file:
+1\. Modify the `/data/data/com.touchtype.swiftkey/shared_prefs/com.touchtype.swiftkey_preferences.xml` file and add the following line to the end of file:
 ```
 <boolean name="store_static_model_on_internal_storage" value="true" />
 ```
 Ensure that you insert it __before__ the closing `</map>` tag.
 
-If you copy file to other place, modify it there and later copy it back, ensure that you fixed file permissions after (e.g. using the file Properties dialog from [ES File Explorer File Manager](https://play.google.com/store/apps/details?id=com.estrongs.android.pop) app).
+Be aware of [Permissions Fix](#permissions-fix)
 
+2\. Alter the `/data/data/com.touchtype.swiftkey/files/language_models/downloadedLanguagePacks.json` file and set its content to the following:
+
+```
+{}
+```
+
+Be aware of [Permissions Fix](#permissions-fix)
+
+3\. Restart SwiftKey keyboard (e.g. reboot device or kill app) and re-download languages in configuration dialog.
+
+4\. Apply the _Each update steps_ below.
+
+
+#### Each update steps
+I'd suggest to turn off automatic update for SwiftKey Keyboard app in Google Play Store. Otherwise, you might skip update installation and settings will be reset on next reboot.
+
+The simplest way to apply changes will be to install the [Lucky Patcher](http://lucky-patcher.netbew.com/) app. It allows to patch Dalvik cache files automatically.
+
+
+__Lucky Patcher steps:__
+
+1. Open Lucky Patcher and find the SwiftKey Keyboard app. Select it to open menu.
+1. Select `Open Menu of Patches` option.
+1. Select `Manual Patcher` option.
+1. In the appeared dialog enter the following values:  
+Original Hex-String: `F2 21 08 00 39 01 11 00 71 00 ?? ?? 00 00 0A 01 38 01 0B 00`  
+Replacement Hex-String: `?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00`
+1. Press the `Patch` button and wait for the end. If patch was successful, you will get green message.
+
+
+__Manual patch steps:__
+
+1. Be aware of [Permissions Fix](#permissions-fix)
+1. Navigate to the `/data/dalvik-cache` directory.
+1. Find the file named `data@app@com.touchtype.swiftkey-XXX.apk@classes.dex`, where `XXX` ― any number (e.g. `data@app@com.touchtype.swiftkey-2.apk@classes.dex`).
+1. Open file in any hex editor (e.g. [HxD](http://mh-nexus.de/en/hxd/)).
+1. Find the following bytes sequence: `F2 21 08 00 39 01 11 00 71 00 ?? ?? 00 00 0A 01 38 01 0B 00`, where `??` ― byte with any value. (HxD doesn't support mask search, therefore search for bytes preceding `??` and compare rest bytes manually later).
+1. Replace bytes above with the following bytes: `F2 21 08 00 39 01 11 00 00 00 00 00 00 00 00 00 00 00 00 00` 
+1. Save changes. Replace original file with the modified one. 
+
+
+
+### Permissions Fix
+
+In order to modify files you might need to copy them to other directory (e.g. SD Card), modify them there and later copy them back to original location. In such case you need to fix permissions after you put file back. 
+ 
+__Steps to follow__:  
+
+1. Install any app that allows to modify permissions (e.g. [ES File Explorer File Manager](https://play.google.com/store/apps/details?id=com.estrongs.android.pop)).
+1. Copy file to custom location and modify it there.
+1. Navigate to the original file and remember its permissions before replacing it (e.g. Properties dialog for ES FEFM). More specifically, remember `Owner name`, `Group name` and `Permissions`.
+1. Copy altered file to its original location.
+1. Restore permissions remembered at the point 2 (e.g. Properties dialog for ES FEFM).
